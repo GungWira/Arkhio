@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkhio Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1D63ED;
+      --primary-dark: #1448B8;
+      --deep-navy: #0B1B3F;
+      --cyan-bright: #1AC6FF;
+      --primary-soft: #E8F1FF;
+      --canvas-base: #F4F8FF;
+
+      --glass-fill: rgba(255, 255, 255, 0.70);
+      --glass-fill-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --glass-line: rgba(148, 163, 184, 0.22);
+
+      --ink-primary: #0B1B3F;
+      --ink-secondary: #475569;
+      --ink-muted: #94A3B8;
+
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --shadow-glass: 0 14px 36px rgba(29, 99, 237, 0.09), 0 2px 6px rgba(11, 27, 63, 0.04);
+      --shadow-card: 0 8px 20px rgba(29, 99, 237, 0.06), 0 1px 3px rgba(11, 27, 63, 0.03);
+      --shadow-nav: 0 16px 36px rgba(11, 27, 63, 0.14), 0 2px 8px rgba(11, 27, 63, 0.05);
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background-color: var(--canvas-base);
+      background-image:
+        radial-gradient(640px circle at 90% 5%, rgba(26, 198, 255, 0.22), transparent 60%),
+        radial-gradient(760px circle at 8% 22%, rgba(191, 219, 254, 0.56), transparent 58%),
+        radial-gradient(680px circle at 84% 58%, rgba(219, 234, 254, 0.65), transparent 60%),
+        radial-gradient(620px circle at 16% 88%, rgba(224, 242, 254, 0.58), transparent 62%),
+        radial-gradient(rgba(29, 99, 237, 0.08) 1px, transparent 1px);
+      background-size: auto, auto, auto, auto, 24px 24px;
+      background-attachment: fixed;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 96px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-fill);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      margin-bottom: 32px;
+      position: sticky;
+      top: 16px;
+      z-index: 40;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark-svg {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(29, 99, 237, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .top-nav a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Hero Intro */
+    .hero-intro {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 48px;
+    }
+
+    .glass-panel {
+      background: var(--glass-fill);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-corner-art {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 156px;
+      height: 156px;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .glass-surface {
+      background: var(--glass-fill-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      max-width: 18ch;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      height: 100%;
+    }
+
+    .spec-item {
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spec-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .spec-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 6px;
+    }
+
+    /* Sections */
+    .ds-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 96px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Bespoke Geometric System */
+    .geo-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 20px;
+    }
+
+    .brand-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand-tile-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .brand-box {
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .brand-box.light {
+      background: #FFFFFF;
+      color: var(--deep-navy);
+    }
+
+    .brand-box.dark {
+      background: var(--deep-navy);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .pattern-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pattern-card {
+      background: #FFFFFF;
+      border: 1px solid var(--glass-line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .pattern-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pattern-canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F4F8FF;
+    }
+
+    .pattern-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .pattern-use {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .cover-avatar-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .cover-strip {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .book-cover-demo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .book-cover-svg {
+      width: 56px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(11, 27, 63, 0.12);
+    }
+
+    .avatar-strip {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .geo-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(11, 27, 63, 0.14);
+    }
+
+    .geo-avatar svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .geo-avatar span {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 2px rgba(11, 27, 63, 0.35);
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .swatch-card {
+      background: var(--glass-fill-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .swatch-card:active {
+      transform: scale(0.98);
+    }
+
+    .swatch-color {
+      height: 72px;
+      border-bottom: 1px solid var(--glass-line);
+    }
+
+    .swatch-meta {
+      padding: 12px 14px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .swatch-role {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Typography */
+    .type-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 168px 1fr 170px;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 20px;
+      background: var(--glass-fill-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .type-token {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      width: fit-content;
+    }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .t-display { font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+    .t-page { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+    .t-section { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .t-card { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .t-body { font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--ink-secondary); }
+    .t-caption { font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--ink-secondary); }
+    .t-mono { font-family: var(--font-mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* Components */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .comp-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .comp-note {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 120ms ease, background 150ms ease, box-shadow 150ms ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { min-height: 36px; padding: 0 12px; font-size: 12px; border-radius: var(--radius-sm); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(29, 99, 237, 0.24);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-navy {
+      background: var(--deep-navy);
+      color: #FFFFFF;
+    }
+    .btn-navy:hover { background: #142B5E; }
+
+    .btn-tonal { background: var(--primary-soft); color: var(--primary); }
+    .btn-tonal:hover { background: #DCE9FF; }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: var(--glass-line);
+      color: var(--ink-primary);
+    }
+    .btn-glass:hover { background: #FFFFFF; }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(220, 38, 38, 0.16);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-info { background: var(--primary-soft); color: var(--primary); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-line);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .chip.active {
+      background: var(--deep-navy);
+      border-color: var(--deep-navy);
+      color: #FFFFFF;
+    }
+
+    /* Inputs */
+    .field-stack { display: grid; gap: 14px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.14);
+    }
+    .input-wrap.error { border-color: var(--danger); background: #FFFDFD; }
+    .input-wrap input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+    .input-wrap input.mono { font-family: var(--font-mono); font-size: 13px; }
+    .field-error { font-size: 12px; font-weight: 500; color: var(--danger); margin-top: 5px; }
+
+    /* UI States with Bespoke Flat Geometric Graphics */
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .state-card {
+      background: var(--glass-fill-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 236px;
+    }
+
+    .state-geo-art {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(11, 27, 63, 0.08);
+    }
+
+    .skeleton-stack { width: 100%; display: grid; gap: 10px; }
+    .skel {
+      height: 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #E2ECFA 25%, #F1F6FD 50%, #E2ECFA 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Mobile Screen Previews */
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 376px;
+      margin: 0 auto;
+      border-radius: 36px;
+      padding: 12px;
+      background: var(--deep-navy);
+      box-shadow: 0 24px 56px rgba(11, 27, 63, 0.22), 0 4px 12px rgba(29, 99, 237, 0.12);
+    }
+
+    .phone-screen {
+      border-radius: 26px;
+      min-height: 700px;
+      background-color: #F4F8FF;
+      background-image:
+        radial-gradient(240px circle at 92% 8%, rgba(26, 198, 255, 0.24), transparent 65%),
+        radial-gradient(260px circle at 8% 36%, rgba(191, 219, 254, 0.56), transparent 65%),
+        radial-gradient(240px circle at 88% 82%, rgba(219, 234, 254, 0.65), transparent 65%),
+        radial-gradient(rgba(29, 99, 237, 0.07) 1px, transparent 1px);
+      background-size: auto, auto, auto, 18px 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .phone-body {
+      padding: 8px 16px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .m-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .m-hero-glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(29, 99, 237, 0.10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .m-hero-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+    }
+
+    .m-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .m-stat-box {
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .m-stat-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; line-height: 1.1; }
+    .m-stat-lbl { font-size: 11px; color: var(--ink-secondary); margin-top: 4px; font-weight: 500; }
+
+    .m-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: 0 6px 16px rgba(29, 99, 237, 0.06);
+    }
+
+    .m-book-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .m-book-thumb {
+      width: 44px;
+      height: 54px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(11, 27, 63, 0.12);
+    }
+
+    .m-card-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .m-book-title { font-size: 14px; font-weight: 600; color: var(--ink-primary); line-height: 1.3; }
+    .m-book-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
+    .m-mono { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 5px; }
+
+    .m-card-actions { display: flex; gap: 8px; margin-top: 11px; }
+    .m-card-actions .btn-sm { flex: 1; }
+
+    .m-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px rgba(29, 99, 237, 0.07);
+    }
+    .m-search input {
+      border: none;
+      outline: none;
+      background: transparent;
+      flex: 1;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    .m-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+    }
+    .m-seg button {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .m-seg button.active {
+      background: var(--deep-navy);
+      color: #FFFFFF;
+    }
+
+    .m-rule-alert {
+      display: flex;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      color: #991B1B;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .m-glass-nav {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      height: 60px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-nav);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 0 6px;
+    }
+
+    .m-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .m-nav-item.active { color: var(--primary); }
+    .m-nav-pill { padding: 4px 12px; border-radius: 999px; display: grid; place-items: center; }
+    .m-nav-item.active .m-nav-pill { background: var(--primary-soft); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--deep-navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(11, 27, 63, 0.26);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    svg { flex-shrink: 0; }
+
+    @media (max-width: 1040px) {
+      .hero-intro,
+      .geo-grid,
+      .cover-avatar-row,
+      .comp-grid,
+      .phones-grid,
+      .states-grid {
+        grid-template-columns: 1fr;
+      }
+      .swatch-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+      .pattern-tiles { grid-template-columns: repeat(2, 1fr); }
+      .type-row { grid-template-columns: 1fr; gap: 6px; }
+      .type-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <!-- Bespoke Arkhio Quarter-Arc Brand Mark -->
+        <svg class="brand-mark-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" fill="#F4F8FF"/>
+          <path d="M32 32H0A32 32 0 0 1 32 0V32Z" fill="#1D63ED"/>
+          <path d="M32 0H64A32 32 0 0 1 32 32V0Z" fill="#1AC6FF"/>
+          <path d="M0 32H0A32 32 0 0 1 32 64H0V32Z" fill="#0B1B3F"/>
+          <path d="M32 32H64A32 32 0 0 1 32 64V32Z" fill="#1D63ED"/>
+        </svg>
+        <div>
+          <div class="brand-title">Arkhio</div>
+          <div class="brand-sub">Design System</div>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="#geometry">Pattern &amp; Shape</a>
+        <a href="#colors">Warna</a>
+        <a href="#typography">Tipografi</a>
+        <a href="#components">Komponen</a>
+        <a href="#states">State UI</a>
+        <a href="#screens">Preview Layar</a>
+      </nav>
+    </header>
+
+    <!-- Intro -->
+    <section class="hero-intro">
+      <div class="glass-panel">
+        <!-- Decorative Quarter-Arc Corner Composition -->
+        <svg class="hero-corner-art" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+          <path d="M80 0H160A80 80 0 0 1 80 80V0Z" fill="#1AC6FF" fill-opacity="0.28"/>
+          <path d="M80 80H0A80 80 0 0 1 80 0V80Z" fill="#1D63ED" fill-opacity="0.12"/>
+          <path d="M80 80H160A80 80 0 0 1 80 160V80Z" fill="#1D63ED" fill-opacity="0.20"/>
+          <path d="M120 40H160A40 40 0 0 1 120 80V40Z" fill="#0B1B3F" fill-opacity="0.85"/>
+        </svg>
+        <div class="kicker">
+          Flutter Material 3 &middot; Fluid Glass &middot; Quarter-Arc Grid
+        </div>
+        <h1>Identitas visual Arkhio untuk perpustakaan kelas</h1>
+        <p class="lead">
+          Memadukan warna biru kobalt, cyan cerah, dan deep navy dengan bentuk geometris flat modern bergaya Swiss/Bauhaus (quarter-circle arcs) di atas permukaan fluid glass dan latar mesh gradient berpola titik halus. Semua elemen geometris dirender langsung lewat Flutter CustomPainter tanpa aset gambar berat.
+        </p>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Motif Utama</span>
+          <span class="spec-value">Quarter-Arc Grid</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Harmoni Biru</span>
+          <span class="spec-value" style="font-family: var(--font-mono); font-size: 13px;">Cobalt &middot; Cyan &middot; Navy</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tipografi</span>
+          <span class="spec-value">Plus Jakarta + Mono</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Ikon &amp; Grafis</span>
+          <span class="spec-value">Flat 2D (No 3D)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Bespoke Geometric Patterns & Shapes -->
+    <section id="geometry" class="ds-section">
+      <div class="section-head">
+        <h2>Elemen geometris &amp; pattern buatan (Quarter-Arc System)</h2>
+        <p>Sistem bentuk datar modular terinspirasi lekukan halaman buku dan rak arsip, dipakai sebagai brand mark, sampul buku generatif, avatar anggota, dan aksen kartu.</p>
+      </div>
+
+      <div class="geo-grid">
+        <!-- Brand Mark Showcase -->
+        <div class="glass-surface brand-showcase">
+          <div class="comp-title" style="margin-bottom: 4px;">
+            <span>Arkhio Brand Mark</span>
+            <span class="comp-note">Grid 2&times;2 Quarter-Arc</span>
+          </div>
+          <p class="t-caption">Empat seperempat lingkaran membentuk siluet halaman buku terbuka dan huruf abstrak arsip. Tajam di ukuran 24px hingga 120px.</p>
+          <div class="brand-tile-pair">
+            <div class="brand-box light">
+              <svg width="72" height="72" viewBox="0 0 64 64" fill="none" style="border-radius: 16px; overflow: hidden;">
+                <rect width="64" height="64" fill="#F4F8FF"/>
+                <path d="M32 32H0A32 32 0 0 1 32 0V32Z" fill="#1D63ED"/>
+                <path d="M32 0H64A32 32 0 0 1 32 32V0Z" fill="#1AC6FF"/>
+                <path d="M0 32H0A32 32 0 0 1 32 64H0V32Z" fill="#0B1B3F"/>
+                <path d="M32 32H64A32 32 0 0 1 32 64V32Z" fill="#1D63ED"/>
+              </svg>
+              <span style="font-size: 12px; font-weight: 700;">Light Surface</span>
+            </div>
+            <div class="brand-box dark">
+              <svg width="72" height="72" viewBox="0 0 64 64" fill="none" style="border-radius: 16px; overflow: hidden;">
+                <rect width="64" height="64" fill="#122854"/>
+                <path d="M32 32H0A32 32 0 0 1 32 0V32Z" fill="#2B72FF"/>
+                <path d="M32 0H64A32 32 0 0 1 32 32V0Z" fill="#1AC6FF"/>
+                <path d="M0 32H0A32 32 0 0 1 32 64H0V32Z" fill="#E8F1FF"/>
+                <path d="M32 32H64A32 32 0 0 1 32 64V32Z" fill="#2B72FF"/>
+              </svg>
+              <span style="font-size: 12px; font-weight: 700;">Navy Surface</span>
+            </div>
+          </div>
+          <div style="padding: 12px 14px; border-radius: 12px; background: var(--primary-soft); font-size: 12px; color: var(--deep-navy);">
+            <strong>Implementasi Flutter:</strong> Semua motif di samping ditulis di <code style="font-family: var(--font-mono);">lib/widgets/arkhio_patterns.dart</code> memakai <code style="font-family: var(--font-mono);">CustomPainter</code> agar bebas blur di semua resolusi layar.
+          </div>
+        </div>
+
+        <!-- 6 Modular Pattern Tiles -->
+        <div class="glass-surface">
+          <div class="comp-title" style="margin-bottom: 12px;">
+            <span>6 Motif Flat Modular</span>
+            <span class="comp-note">Dipakai di header, cover, dan empty state</span>
+          </div>
+          <div class="pattern-tiles">
+            <!-- Tile 1: Quarter-Arc Quadrant -->
+            <div class="pattern-card">
+              <div class="pattern-canvas">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+                  <rect width="100" height="100" fill="#F4F8FF"/>
+                  <path d="M50 50H0A50 50 0 0 1 50 0V50Z" fill="#1D63ED"/>
+                  <path d="M50 0H100A50 50 0 0 1 50 50V0Z" fill="#1AC6FF"/>
+                  <path d="M0 50A50 50 0 0 1 50 100H0V50Z" fill="#0B1B3F"/>
+                  <path d="M50 50H100A50 50 0 0 1 50 100V50Z" fill="#1D63ED"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pattern-name">Quarter-Arc</div>
+                <div class="pattern-use">App icon, splash, corner hero card</div>
+              </div>
+            </div>
+
+            <!-- Tile 2: Open Folio -->
+            <div class="pattern-card">
+              <div class="pattern-canvas">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+                  <rect width="100" height="100" fill="#E8F1FF"/>
+                  <path d="M50 20A30 30 0 0 0 20 50V85H50V20Z" fill="#1D63ED"/>
+                  <path d="M50 20A30 30 0 0 1 80 50V85H50V20Z" fill="#1AC6FF"/>
+                  <circle cx="50" cy="20" r="9" fill="#0B1B3F"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pattern-name">Open Folio</div>
+                <div class="pattern-use">Cover buku generatif &amp; empty state</div>
+              </div>
+            </div>
+
+            <!-- Tile 3: Shelf Rhythm -->
+            <div class="pattern-card">
+              <div class="pattern-canvas">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+                  <rect width="100" height="100" fill="#0B1B3F"/>
+                  <rect x="14" y="22" width="18" height="64" rx="9" fill="#1D63ED"/>
+                  <rect x="41" y="14" width="18" height="72" rx="9" fill="#1AC6FF"/>
+                  <rect x="68" y="34" width="18" height="52" rx="9" fill="#E8F1FF"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pattern-name">Shelf Rhythm</div>
+                <div class="pattern-use">Punggung buku &amp; header detail buku</div>
+              </div>
+            </div>
+
+            <!-- Tile 4: Split Horizon -->
+            <div class="pattern-card">
+              <div class="pattern-canvas">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+                  <rect width="100" height="100" fill="#DBEAFE"/>
+                  <path d="M0 50A50 50 0 0 1 100 50H0Z" fill="#1D63ED"/>
+                  <path d="M100 50A50 50 0 0 1 0 50H100Z" fill="#0B1B3F"/>
+                  <circle cx="50" cy="50" r="16" fill="#1AC6FF"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pattern-name">Split Horizon</div>
+                <div class="pattern-use">Avatar anggota &amp; lencana kategori</div>
+              </div>
+            </div>
+
+            <!-- Tile 5: Twin Leaves -->
+            <div class="pattern-card">
+              <div class="pattern-canvas">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+                  <rect width="100" height="100" fill="#F4F8FF"/>
+                  <path d="M0 0H50A50 50 0 0 1 0 50V0Z" fill="#0B1B3F"/>
+                  <path d="M100 0V50A50 50 0 0 1 50 0H100Z" fill="#1AC6FF"/>
+                  <path d="M0 100V50A50 50 0 0 1 50 100H0Z" fill="#1AC6FF"/>
+                  <path d="M100 100H50A50 50 0 0 1 100 50V100Z" fill="#1D63ED"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pattern-name">Twin Arcs</div>
+                <div class="pattern-use">Banner form pinjam &amp; scanner frame</div>
+              </div>
+            </div>
+
+            <!-- Tile 6: Index Grid -->
+            <div class="pattern-card">
+              <div class="pattern-canvas">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+                  <rect width="100" height="100" fill="#1D63ED"/>
+                  <path d="M0 0H50V50H0V0Z" fill="#0B1B3F"/>
+                  <circle cx="25" cy="25" r="14" fill="#1AC6FF"/>
+                  <path d="M50 50H100A50 50 0 0 1 50 100V50Z" fill="#E8F1FF"/>
+                  <circle cx="75" cy="25" r="10" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pattern-name">Index Tile</div>
+                <div class="pattern-use">Cover buku generatif variasi #4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deterministic Book Covers & Member Avatars -->
+      <div class="cover-avatar-row">
+        <div class="glass-surface">
+          <div class="comp-title">
+            <span>Sampul Buku Generatif (otomatis dari ISBN)</span>
+            <span class="comp-note">Beda buku, beda motif</span>
+          </div>
+          <div class="cover-strip">
+            <div class="book-cover-demo">
+              <svg class="book-cover-svg" viewBox="0 0 56 70" fill="none">
+                <rect width="56" height="70" fill="#0B1B3F"/>
+                <path d="M0 0H56A56 56 0 0 1 0 56V0Z" fill="#1D63ED"/>
+                <path d="M56 70H12A44 44 0 0 1 56 26V70Z" fill="#1AC6FF"/>
+                <rect x="6" y="0" width="3" height="70" fill="#FFFFFF" fill-opacity="0.28"/>
+              </svg>
+              <span class="t-caption">Algoritma</span>
+            </div>
+            <div class="book-cover-demo">
+              <svg class="book-cover-svg" viewBox="0 0 56 70" fill="none">
+                <rect width="56" height="70" fill="#1D63ED"/>
+                <path d="M28 0H56A28 28 0 0 1 28 28V0Z" fill="#1AC6FF"/>
+                <path d="M0 42A28 28 0 0 1 28 70H0V42Z" fill="#0B1B3F"/>
+                <circle cx="42" cy="54" r="10" fill="#E8F1FF"/>
+                <rect x="6" y="0" width="3" height="70" fill="#FFFFFF" fill-opacity="0.28"/>
+              </svg>
+              <span class="t-caption">Clean Code</span>
+            </div>
+            <div class="book-cover-demo">
+              <svg class="book-cover-svg" viewBox="0 0 56 70" fill="none">
+                <rect width="56" height="70" fill="#E8F1FF"/>
+                <rect x="14" y="14" width="12" height="44" rx="6" fill="#0B1B3F"/>
+                <rect x="30" y="22" width="12" height="36" rx="6" fill="#1D63ED"/>
+                <circle cx="36" cy="14" r="6" fill="#1AC6FF"/>
+                <rect x="6" y="0" width="3" height="70" fill="#0B1B3F" fill-opacity="0.12"/>
+              </svg>
+              <span class="t-caption">Flutter</span>
+            </div>
+            <div class="book-cover-demo">
+              <svg class="book-cover-svg" viewBox="0 0 56 70" fill="none">
+                <rect width="56" height="70" fill="#0B1B3F"/>
+                <path d="M0 35A28 28 0 0 1 56 35H0Z" fill="#1AC6FF"/>
+                <path d="M56 35A28 28 0 0 1 0 35H56Z" fill="#1D63ED"/>
+                <circle cx="28" cy="35" r="9" fill="#F4F8FF"/>
+                <rect x="6" y="0" width="3" height="70" fill="#FFFFFF" fill-opacity="0.24"/>
+              </svg>
+              <span class="t-caption">Basis Data</span>
+            </div>
+            <div class="book-cover-demo">
+              <svg class="book-cover-svg" viewBox="0 0 56 70" fill="none">
+                <rect width="56" height="70" fill="#1AC6FF"/>
+                <path d="M0 0H28A28 28 0 0 1 0 28V0Z" fill="#0B1B3F"/>
+                <path d="M56 70H28A28 28 0 0 1 56 42V70Z" fill="#1D63ED"/>
+                <circle cx="28" cy="35" r="12" fill="#0B1B3F"/>
+                <rect x="6" y="0" width="3" height="70" fill="#FFFFFF" fill-opacity="0.32"/>
+              </svg>
+              <span class="t-caption">Jaringan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-surface">
+          <div class="comp-title">
+            <span>Avatar Geometris Anggota</span>
+            <span class="comp-note">Otomatis dari NIM</span>
+          </div>
+          <div class="avatar-strip">
+            <div class="geo-avatar">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" fill="#1D63ED"/>
+                <path d="M24 0H48A24 24 0 0 1 24 24V0Z" fill="#1AC6FF"/>
+                <path d="M0 24A24 24 0 0 1 24 48H0V24Z" fill="#0B1B3F"/>
+              </svg>
+              <span>BS</span>
+            </div>
+            <div class="geo-avatar">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" fill="#0B1B3F"/>
+                <path d="M0 0H48A48 48 0 0 1 0 48V0Z" fill="#1D63ED"/>
+                <circle cx="38" cy="38" r="14" fill="#1AC6FF"/>
+              </svg>
+              <span>SD</span>
+            </div>
+            <div class="geo-avatar">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" fill="#1AC6FF"/>
+                <path d="M0 24A24 24 0 0 1 48 24V48H0V24Z" fill="#0B1B3F"/>
+                <path d="M24 0H48V24H24V0Z" fill="#1D63ED"/>
+              </svg>
+              <span>MP</span>
+            </div>
+            <div class="geo-avatar">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" fill="#1448B8"/>
+                <path d="M0 0H24V48H0V0Z" fill="#0B1B3F"/>
+                <path d="M24 24H48A24 24 0 0 1 24 48V24Z" fill="#1AC6FF"/>
+              </svg>
+              <span>RA</span>
+            </div>
+          </div>
+          <p class="t-caption" style="margin-top: 12px;">Setiap anggota mendapat kombinasi warna dan arc unik dari hash NIM, sehingga daftar anggota mudah dipindai tanpa foto profil.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Colors -->
+    <section id="colors" class="ds-section">
+      <div class="section-head">
+        <h2>Palet warna</h2>
+        <p>Harmoni 3 biru utama (Cobalt, Cyan, Deep Navy) tanpa ungu/violet. Klik kartu untuk menyalin kode hex.</p>
+      </div>
+      <div class="swatch-grid">
+        <div class="swatch-card" data-copy="#1D63ED">
+          <div class="swatch-color" style="background: #1D63ED;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">primary (Cobalt)</div>
+            <div class="swatch-hex">#1D63ED</div>
+            <div class="swatch-role">Tombol utama, aksen arc</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#1AC6FF">
+          <div class="swatch-color" style="background: #1AC6FF;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">cyanBright</div>
+            <div class="swatch-hex">#1AC6FF</div>
+            <div class="swatch-role">Aksen geometris &amp; mesh</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#0B1B3F">
+          <div class="swatch-color" style="background: #0B1B3F;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">deepNavy</div>
+            <div class="swatch-hex">#0B1B3F</div>
+            <div class="swatch-role">Teks utama, chip aktif, arc</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#E8F1FF">
+          <div class="swatch-color" style="background: #E8F1FF;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">primarySoft</div>
+            <div class="swatch-hex">#E8F1FF</div>
+            <div class="swatch-role">Badge info, tombol tonal</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#F4F8FF">
+          <div class="swatch-color" style="background: #F4F8FF;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">canvasBase</div>
+            <div class="swatch-hex">#F4F8FF</div>
+            <div class="swatch-role">Dasar scaffold + dot grid</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#1448B8">
+          <div class="swatch-color" style="background: #1448B8;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">primaryDark</div>
+            <div class="swatch-hex">#1448B8</div>
+            <div class="swatch-role">Pressed state tombol</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#475569">
+          <div class="swatch-color" style="background: #475569;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">inkSecondary</div>
+            <div class="swatch-hex">#475569</div>
+            <div class="swatch-role">Penulis &amp; metadata</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#059669">
+          <div class="swatch-color" style="background: #059669;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">success</div>
+            <div class="swatch-hex">#059669</div>
+            <div class="swatch-role">Tersedia &amp; denda lunas</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#D97706">
+          <div class="swatch-color" style="background: #D97706;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">warning</div>
+            <div class="swatch-hex">#D97706</div>
+            <div class="swatch-role">Jatuh tempo dekat</div>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#DC2626">
+          <div class="swatch-color" style="background: #DC2626;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">danger</div>
+            <div class="swatch-hex">#DC2626</div>
+            <div class="swatch-role">Terlambat &amp; denda</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Typography -->
+    <section id="typography" class="ds-section">
+      <div class="section-head">
+        <h2>Skala tipografi</h2>
+        <p>Plus Jakarta Sans untuk teks antarmuka, JetBrains Mono (tabular figures) untuk angka, ISBN, NIM, dan Rupiah.</p>
+      </div>
+      <div class="type-list">
+        <div class="type-row">
+          <span class="type-token">displayStat</span>
+          <div class="t-display">24 Buku Tersedia</div>
+          <div class="type-meta">28sp / Bold 700</div>
+        </div>
+        <div class="type-row">
+          <span class="type-token">pageTitle</span>
+          <div class="t-page">Katalog Buku Kelas</div>
+          <div class="type-meta">22sp / SemiBold 600</div>
+        </div>
+        <div class="type-row">
+          <span class="type-token">sectionTitle</span>
+          <div class="t-section">Perlu Perhatian Hari Ini</div>
+          <div class="type-meta">16sp / SemiBold 600</div>
+        </div>
+        <div class="type-row">
+          <span class="type-token">cardTitle</span>
+          <div class="t-card">Algoritma &amp; Pemrograman Dasar</div>
+          <div class="type-meta">15sp / SemiBold 600</div>
+        </div>
+        <div class="type-row">
+          <span class="type-token">body</span>
+          <div class="t-body">Dipinjam oleh Budi Santoso sejak 28 Nov, jatuh tempo 5 Des.</div>
+          <div class="type-meta">14sp / Regular 400</div>
+        </div>
+        <div class="type-row">
+          <span class="type-token">monoData</span>
+          <div class="t-mono">ISBN 978-602-04-8912-4 &middot; NIM 230101045 &middot; Rp3.000</div>
+          <div class="type-meta">12-13sp / Mono 500</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Components -->
+    <section id="components" class="ds-section">
+      <div class="section-head">
+        <h2>Komponen inti</h2>
+        <p>Tombol aksi, chip filter, form dengan Scan ISBN &amp; Scan Cover OCR, serta status badge.</p>
+      </div>
+      <div class="comp-grid">
+        <div class="glass-surface">
+          <div class="comp-title">
+            <span>Tombol &amp; status</span>
+            <span class="comp-note">Min tinggi 44-48px</span>
+          </div>
+          <div class="btn-row" style="margin-bottom: 20px;">
+            <button class="btn btn-primary" type="button">+ Pinjam Buku</button>
+            <button class="btn btn-navy" type="button">Scan ISBN</button>
+            <button class="btn btn-tonal" type="button">Scan Cover</button>
+            <button class="btn btn-glass" type="button">Ingatkan</button>
+            <button class="btn btn-danger-soft" type="button">Hapus</button>
+          </div>
+          <div class="badge-row">
+            <span class="badge badge-success"><span class="badge-dot"></span>Tersedia 3/4</span>
+            <span class="badge badge-warning"><span class="badge-dot"></span>Sisa 1 hari</span>
+            <span class="badge badge-danger"><span class="badge-dot"></span>Terlambat 3 hari</span>
+            <span class="badge badge-info"><span class="badge-dot"></span>2/3 Buku aktif</span>
+          </div>
+          <div class="chip-row" id="demoChips">
+            <button class="chip active" type="button">Semua</button>
+            <button class="chip" type="button">Tersedia</button>
+            <button class="chip" type="button">Dipinjam Semua</button>
+          </div>
+        </div>
+
+        <div class="glass-surface">
+          <div class="comp-title">
+            <span>Form input &amp; validasi</span>
+            <span class="comp-note">Error langsung di bawah field</span>
+          </div>
+          <div class="field-stack">
+            <div>
+              <label class="field-label" for="inp-title">Judul buku</label>
+              <div class="input-wrap">
+                <input id="inp-title" type="text" value="Clean Code" />
+                <button class="btn btn-tonal btn-sm" type="button" style="min-height: 30px;">Scan Cover</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="inp-isbn">Nomor ISBN (10 atau 13 digit)</label>
+              <div class="input-wrap error">
+                <input id="inp-isbn" class="mono" type="text" value="978-602-12" />
+                <button class="btn btn-navy btn-sm" type="button" style="min-height: 30px;">Scan ISBN</button>
+              </div>
+              <div class="field-error">ISBN harus terdiri dari 10 atau 13 angka.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. UI States with Custom Flat Geometric Art -->
+    <section id="states" class="ds-section">
+      <div class="section-head">
+        <h2>State tampilan (grafis geometris buatan)</h2>
+        <p>State kosong, loading skeleton, dan error memakai komposisi Quarter-Arc khusus, bukan ikon generik.</p>
+      </div>
+      <div class="states-grid">
+        <div class="state-card">
+          <div class="state-geo-art">
+            <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+              <rect width="64" height="64" fill="#E8F1FF"/>
+              <path d="M32 14A18 18 0 0 0 14 32V52H32V14Z" fill="#1D63ED"/>
+              <path d="M32 14A18 18 0 0 1 50 32V52H32V14Z" fill="#1AC6FF"/>
+              <circle cx="32" cy="14" r="6" fill="#0B1B3F"/>
+            </svg>
+          </div>
+          <div class="t-card" style="margin-bottom: 4px;">Belum ada buku di rak</div>
+          <div class="t-caption" style="margin-bottom: 14px; max-width: 24ch;">Tambah buku pertama, scan barcode ISBN, atau scan teks cover.</div>
+          <button class="btn btn-primary btn-sm" type="button">Tambah Buku</button>
+        </div>
+
+        <div class="state-card" style="align-items: stretch; text-align: left;">
+          <div class="t-caption" style="margin-bottom: 12px; color: var(--ink-muted);">Memuat data lokal...</div>
+          <div class="skeleton-stack">
+            <div class="skel" style="width: 72%; height: 16px;"></div>
+            <div class="skel" style="width: 48%;"></div>
+            <div class="skel" style="width: 100%; height: 42px; border-radius: 12px; margin-top: 6px;"></div>
+            <div class="skel" style="width: 88%; height: 42px; border-radius: 12px;"></div>
+          </div>
+        </div>
+
+        <div class="state-card">
+          <div class="state-geo-art">
+            <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+              <rect width="64" height="64" fill="#FEF2F2"/>
+              <path d="M32 32H8A24 24 0 0 1 32 8V32Z" fill="#DC2626"/>
+              <path d="M32 32H56A24 24 0 0 1 32 56V32Z" fill="#0B1B3F"/>
+              <circle cx="44" cy="20" r="6" fill="#DC2626"/>
+            </svg>
+          </div>
+          <div class="t-card" style="margin-bottom: 4px;">Gagal memuat data lokal</div>
+          <div class="t-caption" style="margin-bottom: 14px; max-width: 24ch;">Database tidak merespons. Coba muat ulang halaman ini.</div>
+          <button class="btn btn-glass btn-sm" type="button">Coba Lagi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Mobile Screen Previews -->
+    <section id="screens" class="ds-section">
+      <div class="section-head">
+        <h2>Preview layar utama Arkhio</h2>
+        <p>Layar mobile 390px dengan aksen Quarter-Arc di hero card, sampul buku generatif di katalog, fuzzy search interaktif, dan kartu denda.</p>
+      </div>
+
+      <div class="phones-grid">
+        <!-- Phone 1: Dashboard -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>13:34</span>
+              <span>Arkhio</span>
+            </div>
+            <div class="phone-body">
+              <div class="m-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none" style="border-radius: 8px; overflow: hidden;">
+                    <rect width="64" height="64" fill="#FFFFFF"/>
+                    <path d="M32 32H0A32 32 0 0 1 32 0V32Z" fill="#1D63ED"/>
+                    <path d="M32 0H64A32 32 0 0 1 32 32V0Z" fill="#1AC6FF"/>
+                    <path d="M0 32A32 32 0 0 1 32 64H0V32Z" fill="#0B1B3F"/>
+                    <path d="M32 32H64A32 32 0 0 1 32 64V32Z" fill="#1D63ED"/>
+                  </svg>
+                  <div>
+                    <div style="font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;">Arkhio</div>
+                    <div style="font-size: 11px; color: var(--ink-secondary);">Senin, 7 Des &middot; TI Pagi 2</div>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button">+ Pinjam</button>
+              </div>
+
+              <div class="m-hero-glass">
+                <svg class="m-hero-accent" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                  <path d="M34 0H68A34 34 0 0 1 34 34V0Z" fill="#1AC6FF" fill-opacity="0.45"/>
+                  <path d="M34 34H68A34 34 0 0 1 34 68V34Z" fill="#1D63ED" fill-opacity="0.22"/>
+                  <path d="M51 17H68A17 17 0 0 1 51 34V17Z" fill="#0B1B3F" fill-opacity="0.88"/>
+                </svg>
+                <div style="position: relative; z-index: 1;">
+                  <span style="font-size: 12px; font-weight: 700; color: var(--deep-navy);">Ringkasan Perpustakaan</span>
+                  <div style="font-size: 11px; color: var(--ink-secondary); margin-top: 2px;">Data tersimpan lokal &middot; Offline ready</div>
+                </div>
+                <div class="m-stats">
+                  <div class="m-stat-box">
+                    <div class="m-stat-num" style="color: var(--primary);">18</div>
+                    <div class="m-stat-lbl">Tersedia</div>
+                  </div>
+                  <div class="m-stat-box">
+                    <div class="m-stat-num" style="color: var(--deep-navy);">6</div>
+                    <div class="m-stat-lbl">Dipinjam</div>
+                  </div>
+                  <div class="m-stat-box">
+                    <div class="m-stat-num" style="color: var(--danger);">2</div>
+                    <div class="m-stat-lbl">Terlambat</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
+                <span style="font-size: 14px; font-weight: 700;">Perlu Perhatian</span>
+                <span style="font-size: 12px; font-weight: 600; color: var(--danger); font-family: var(--font-mono);">Denda Rp8.000</span>
+              </div>
+
+              <div class="m-card">
+                <div class="m-card-row">
+                  <div>
+                    <div class="m-book-title">Clean Code</div>
+                    <div class="m-book-sub">Budi Santoso &middot; 230101045</div>
+                  </div>
+                  <span class="badge badge-danger" style="font-size: 11px;">Telat 3 hari</span>
+                </div>
+                <div class="m-mono" style="color: var(--danger); font-weight: 600;">Denda sementara Rp3.000</div>
+                <div class="m-card-actions">
+                  <button class="btn btn-glass btn-sm" type="button" onclick="showToast('Pesan pengingat siap dibagikan')">Ingatkan</button>
+                  <button class="btn btn-primary btn-sm" type="button" onclick="showToast('Dialog pengembalian dibuka')">Kembalikan</button>
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="m-card-row">
+                  <div>
+                    <div class="m-book-title">Flutter Apprentice</div>
+                    <div class="m-book-sub">Sinta Dewi &middot; 230101018</div>
+                  </div>
+                  <span class="badge badge-danger" style="font-size: 11px;">Telat 5 hari</span>
+                </div>
+                <div class="m-mono" style="color: var(--danger); font-weight: 600;">Denda sementara Rp5.000</div>
+              </div>
+            </div>
+
+            <div class="m-glass-nav">
+              <div class="m-nav-item active">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                </div>
+                <span>Home</span>
+              </div>
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </div>
+                <span>Buku</span>
+              </div>
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                </div>
+                <span>Pinjam</span>
+              </div>
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <span>Anggota</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone 2: Books Catalog with Geometric Book Covers + Fuzzy Search -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>13:34</span>
+              <span>Katalog</span>
+            </div>
+            <div class="phone-body">
+              <div class="m-header">
+                <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Katalog Buku</div>
+                <button class="btn btn-tonal btn-sm" type="button" onclick="showToast('Membuka Scan Cover (OCR)')">Scan Cover</button>
+              </div>
+
+              <div class="m-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="bookSearchInput" type="text" placeholder="Cari (coba ketik 'algortima')..." />
+                <button class="btn btn-navy btn-sm" type="button" style="min-height: 32px; padding: 0 10px;" onclick="showToast('Membuka kamera Scan ISBN')">ISBN</button>
+              </div>
+
+              <div class="chip-row" id="phoneChips">
+                <button class="chip active" data-filter="all" type="button" style="min-height: 32px; font-size: 12px;">Semua</button>
+                <button class="chip" data-filter="available" type="button" style="min-height: 32px; font-size: 12px;">Tersedia</button>
+                <button class="chip" data-filter="out" type="button" style="min-height: 32px; font-size: 12px;">Habis</button>
+              </div>
+
+              <div id="bookListContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+
+            <div class="m-glass-nav">
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                </div>
+                <span>Home</span>
+              </div>
+              <div class="m-nav-item active">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </div>
+                <span>Buku</span>
+              </div>
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                </div>
+                <span>Pinjam</span>
+              </div>
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <span>Anggota</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone 3: Loans & Overdue Rules -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>13:34</span>
+              <span>Pinjaman</span>
+            </div>
+            <div class="phone-body">
+              <div class="m-header">
+                <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Pinjaman</div>
+                <button class="btn btn-primary btn-sm" type="button">+ Pinjam</button>
+              </div>
+
+              <div class="m-seg">
+                <button type="button">Aktif (4)</button>
+                <button type="button" class="active">Terlambat (2)</button>
+                <button type="button">Selesai</button>
+              </div>
+
+              <div class="m-rule-alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                <div>
+                  <strong>Aturan bisnis:</strong> Budi sudah meminjam 3 buku aktif. Kembalikan 1 buku dulu sebelum meminjam lagi.
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="m-card-row">
+                  <div>
+                    <div class="m-book-title">Clean Code</div>
+                    <div class="m-book-sub">Budi Santoso &middot; 230101045</div>
+                  </div>
+                  <span class="badge badge-danger" style="font-size: 11px;">+3 hari</span>
+                </div>
+                <div class="m-mono">Pinjam 27 Nov &middot; Jatuh tempo 4 Des</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--glass-line);">
+                  <span style="font-size: 12px; color: var(--ink-secondary);">Denda berjalan</span>
+                  <span style="font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--danger);">Rp3.000</span>
+                </div>
+                <div class="m-card-actions">
+                  <button class="btn btn-glass btn-sm" type="button" onclick="showToast('Membuka share pengingat WhatsApp')">Ingatkan</button>
+                  <button class="btn btn-primary btn-sm" type="button" onclick="showToast('Buku dikembalikan, denda Rp3.000 dicatat')">Kembalikan</button>
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="m-card-row">
+                  <div>
+                    <div class="m-book-title">Struktur Data &amp; Algoritma</div>
+                    <div class="m-book-sub">Made Putra &middot; 230101022</div>
+                  </div>
+                  <span class="badge badge-danger" style="font-size: 11px;">+30 hari</span>
+                </div>
+                <div class="m-mono">Batas maksimal denda diterapkan</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--glass-line);">
+                  <span style="font-size: 12px; color: var(--ink-secondary);">Denda maksimal</span>
+                  <span style="font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--danger);">Rp20.000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-glass-nav">
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                </div>
+                <span>Home</span>
+              </div>
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </div>
+                <span>Buku</span>
+              </div>
+              <div class="m-nav-item active">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                </div>
+                <span>Pinjam</span>
+              </div>
+              <div class="m-nav-item">
+                <div class="m-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <span>Anggota</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    document.querySelectorAll('.swatch-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const hex = card.dataset.copy;
+        if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+        showToast('Disalin: ' + hex);
+      });
+    });
+
+    document.querySelectorAll('#demoChips .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#demoChips .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+
+    const coverPatterns = [
+      `<svg viewBox="0 0 44 54" width="44" height="54" fill="none"><rect width="44" height="54" fill="#0B1B3F"/><path d="M0 0H44A44 44 0 0 1 0 44V0Z" fill="#1D63ED"/><path d="M44 54H10A34 34 0 0 1 44 20V54Z" fill="#1AC6FF"/></svg>`,
+      `<svg viewBox="0 0 44 54" width="44" height="54" fill="none"><rect width="44" height="54" fill="#1D63ED"/><path d="M22 0H44A22 22 0 0 1 22 22V0Z" fill="#1AC6FF"/><path d="M0 32A22 22 0 0 1 22 54H0V32Z" fill="#0B1B3F"/><circle cx="33" cy="42" r="7" fill="#E8F1FF"/></svg>`,
+      `<svg viewBox="0 0 44 54" width="44" height="54" fill="none"><rect width="44" height="54" fill="#E8F1FF"/><rect x="10" y="11" width="10" height="34" rx="5" fill="#0B1B3F"/><rect x="24" y="17" width="10" height="28" rx="5" fill="#1D63ED"/><circle cx="29" cy="11" r="4.5" fill="#1AC6FF"/></svg>`,
+      `<svg viewBox="0 0 44 54" width="44" height="54" fill="none"><rect width="44" height="54" fill="#0B1B3F"/><path d="M0 27A22 22 0 0 1 44 27H0Z" fill="#1AC6FF"/><path d="M44 27A22 22 0 0 1 0 27H44Z" fill="#1D63ED"/><circle cx="22" cy="27" r="7" fill="#F4F8FF"/></svg>`
+    ];
+
+    const sampleBooks = [
+      { title: 'Algoritma & Pemrograman', author: 'Rinaldi Munir', isbn: '978-602-1514-91-2', available: 3, total: 4, pat: 0 },
+      { title: 'Clean Code', author: 'Robert C. Martin', isbn: '978-013-2350-88-4', available: 0, total: 2, pat: 1 },
+      { title: 'Flutter Apprentice', author: 'Kodeco Team', isbn: '978-195-0325-71-9', available: 2, total: 3, pat: 2 },
+      { title: 'Basis Data Relasional', author: 'Fathansyah', isbn: '978-602-6232-11-3', available: 1, total: 2, pat: 3 }
+    ];
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function fuzzyMatches(query, text) {
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      const t = text.toLowerCase();
+      if (t.includes(q)) return true;
+      const words = t.split(/\s+/);
+      return q.split(/\s+/).every((qt) =>
+        words.some((w) => {
+          if (w.includes(qt)) return true;
+          const maxDist = qt.length >= 6 ? 2 : qt.length >= 4 ? 1 : 0;
+          return levenshtein(qt, w) <= maxDist;
+        })
+      );
+    }
+
+    let currentFilter = 'all';
+    const searchInput = document.getElementById('bookSearchInput');
+    const listContainer = document.getElementById('bookListContainer');
+
+    function renderBooks() {
+      const q = searchInput.value;
+      const filtered = sampleBooks.filter((b) => {
+        if (currentFilter === 'available' && b.available === 0) return false;
+        if (currentFilter === 'out' && b.available > 0) return false;
+        return fuzzyMatches(q, b.title + ' ' + b.author + ' ' + b.isbn);
+      });
+
+      if (!filtered.length) {
+        listContainer.innerHTML = '<div class="m-card" style="text-align:center;color:var(--ink-secondary);font-size:13px;">Buku tidak ditemukan untuk kata kunci tersebut.</div>';
+        return;
+      }
+
+      listContainer.innerHTML = filtered.map((b) => {
+        const badge = b.available > 0
+          ? `<span class="badge badge-success" style="font-size:10px;padding:4px 8px;">${b.available}/${b.total}</span>`
+          : `<span class="badge badge-danger" style="font-size:10px;padding:4px 8px;">Habis</span>`;
+        return `
+          <div class="m-card">
+            <div class="m-book-row">
+              <div class="m-book-thumb">${coverPatterns[b.pat]}</div>
+              <div style="flex:1;min-width:0;">
+                <div class="m-card-row">
+                  <div class="m-book-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.title}</div>
+                  ${badge}
+                </div>
+                <div class="m-book-sub">${b.author}</div>
+                <div class="m-mono">${b.isbn}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    searchInput.addEventListener('input', renderBooks);
+    document.querySelectorAll('#phoneChips .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#phoneChips .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.dataset.filter;
+        renderBooks();
+      });
+    });
+
+    renderBooks();
+  </script>
+</body>
+</html>
