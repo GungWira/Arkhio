@@ -59,7 +59,10 @@ class _IsbnScannerScreenState extends State<IsbnScannerScreen> {
     return Scaffold(
       backgroundColor: AppColors.deepNavy,
       appBar: AppBar(
-        title: const Text('Scan Barcode ISBN'),
+        title: const Text(
+          'Scan Barcode ISBN',
+          style: TextStyle(color: Colors.white),
+        ),
         foregroundColor: Colors.white,
         backgroundColor: AppColors.deepNavy,
         actions: [
