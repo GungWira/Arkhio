@@ -42,7 +42,7 @@ Aturan peminjaman dan perhitungan denda ditulis sebagai kelas Dart biasa tanpa w
 - Anggota yang masih memiliki denda belum lunas tidak boleh meminjam buku baru.
 - Buku tidak bisa dipinjam jika semua eksemplarnya sedang dipinjam (tersedia 0).
 
-Pada pemasangan pertama, database lokal membuat data awal berisi 5 buku, 4 anggota, dan 4 transaksi contoh (2 terlambat, 1 aktif normal, dan 1 selesai) agar seluruh alur dapat langsung diuji.
+Pada pemasangan pertama, database lokal membuat data awal berisi 5 buku, 5 anggota, 8 pinjaman aktif (2 terlambat dengan total denda berjalan Rp10.000), dan 1 riwayat selesai agar seluruh alur dapat langsung diuji.
 
 ## Struktur Proyek
 
