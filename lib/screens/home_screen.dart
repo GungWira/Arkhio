@@ -65,7 +65,7 @@ class HomeScreen extends ConsumerWidget {
                 IconButton(
                   tooltip: 'Keluar Akun',
                   onPressed: () async {
-                    final action = await showDialog<String>(
+                    final confirmed = await showDialog<bool>(
                       context: context,
                       builder: (ctx) => AlertDialog(
                         backgroundColor: Colors.white,
@@ -80,29 +80,42 @@ class HomeScreen extends ConsumerWidget {
                           'Masuk sebagai ${ref.read(authNotifierProvider).state.email ?? 'admin'}. Data buku dan pinjaman tetap aman di perangkat.',
                           style: AppTypography.body(),
                         ),
+                        actionsPadding: const EdgeInsets.fromLTRB(
+                          20,
+                          0,
+                          20,
+                          20,
+                        ),
                         actions: [
-                          TextButton(
-                            onPressed: () => Navigator.of(ctx).pop(),
-                            child: const Text('Batal'),
-                          ),
-                          TextButton(
-                            onPressed: () =>
-                                Navigator.of(ctx).pop('onboarding'),
-                            child: const Text('Ulang Onboarding'),
-                          ),
-                          FilledButton(
-                            onPressed: () => Navigator.of(ctx).pop('logout'),
-                            child: const Text('Keluar'),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: OutlinedButton(
+                                  onPressed: () =>
+                                      Navigator.of(ctx).pop(false),
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: const Size(0, 46),
+                                  ),
+                                  child: const Text('Batal'),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: FilledButton(
+                                  onPressed: () => Navigator.of(ctx).pop(true),
+                                  style: FilledButton.styleFrom(
+                                    minimumSize: const Size(0, 46),
+                                  ),
+                                  child: const Text('Keluar'),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     );
-                    if (action == 'logout') {
+                    if (confirmed == true) {
                       await ref.read(authNotifierProvider).logout();
-                    } else if (action == 'onboarding') {
-                      await ref
-                          .read(authNotifierProvider)
-                          .logout(showOnboardingAgain: true);
                     }
                   },
                   icon: const Icon(
