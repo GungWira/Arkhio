@@ -286,6 +286,12 @@ class _MemberCard extends StatelessWidget {
                   spacing: 6,
                   runSpacing: 6,
                   children: [
+                    if (summary.member.isManager)
+                      const StatusBadge(
+                        label: 'Pengelola',
+                        tone: BadgeTone.success,
+                        showDot: false,
+                      ),
                     StatusBadge(
                       label: '${summary.activeLoansCount}/3 buku aktif',
                       tone: summary.activeLoansCount >= 3

@@ -9,7 +9,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../logic/reminder_formatter.dart';
 import '../logic/text_case_formatter.dart';
 import '../models/member.dart';
+import '../providers/auth_provider.dart';
 import '../providers/library_providers.dart';
+import '../services/auth_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../widgets/glass_card.dart';
@@ -30,16 +32,24 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
   final _nameController = TextEditingController();
   final _nimController = TextEditingController();
   final _waController = TextEditingController();
+  final _adminEmailController = TextEditingController();
+  final _adminPasswordController = TextEditingController();
 
   bool _isSaving = false;
   bool _isLoadingInitial = false;
   bool _isScanning = false;
+  bool _obscurePassword = true;
+  MemberRole _role = MemberRole.borrower;
   Member? _existingMember;
   String? _ktmPhotoPath;
   String? _lastScannedKtmPath;
   List<String> _scannedLines = [];
 
   bool get _isEdit => widget.memberId != null;
+  bool get _wasExistingManager =>
+      _existingMember != null &&
+      _existingMember!.isManager &&
+      (_existingMember!.adminEmail?.isNotEmpty ?? false);
 
   @override
   void initState() {
@@ -61,6 +71,8 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
       _nimController.text = summary.member.memberNumber;
       _waController.text = summary.member.whatsapp ?? '';
       _ktmPhotoPath = summary.member.ktmPhotoPath;
+      _role = summary.member.role;
+      _adminEmailController.text = summary.member.adminEmail ?? '';
     }
     setState(() => _isLoadingInitial = false);
   }
@@ -70,6 +82,8 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
     _nameController.dispose();
     _nimController.dispose();
     _waController.dispose();
+    _adminEmailController.dispose();
+    _adminPasswordController.dispose();
     super.dispose();
   }
 
@@ -301,7 +315,30 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);
 
+    final authService = ref.read(authServiceProvider);
+    final normalizedAdminEmail = _role == MemberRole.manager
+        ? _adminEmailController.text.trim().toLowerCase()
+        : null;
+    final previousAdminEmail = _existingMember?.adminEmail;
+    var createdNewAdminAccount = false;
+
     try {
+      if (_role == MemberRole.manager && normalizedAdminEmail != null) {
+        final authError = await authService.upsertAdminAccount(
+          email: normalizedAdminEmail,
+          password: _adminPasswordController.text,
+          previousEmail: previousAdminEmail,
+        );
+        if (authError != null) {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(authError)),
+          );
+          return;
+        }
+        createdNewAdminAccount = previousAdminEmail == null;
+      }
+
       final normalizedWa =
           ReminderFormatter.normalizeWhatsappNumber(_waController.text);
       final member = Member(
@@ -310,27 +347,36 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
         memberNumber: _nimController.text.trim(),
         whatsapp: normalizedWa.isEmpty ? null : normalizedWa,
         ktmPhotoPath: _ktmPhotoPath,
+        role: _role,
+        adminEmail: normalizedAdminEmail,
         createdAt: _existingMember?.createdAt ?? DateTime.now(),
       );
 
       if (_isEdit) {
         await ref.read(libraryActionsProvider).updateMember(member);
+        if (_role == MemberRole.borrower &&
+            previousAdminEmail != null &&
+            previousAdminEmail.isNotEmpty) {
+          await authService.removeAdminAccount(previousAdminEmail);
+        }
       } else {
         await ref.read(libraryActionsProvider).addMember(member);
       }
 
       if (!mounted) return;
+      final successMsg = _isEdit
+          ? 'Data ${_role == MemberRole.manager ? 'pengelola' : 'anggota'} diperbarui.'
+          : _role == MemberRole.manager
+              ? 'Pengelola baru ditambahkan dan sudah dapat login.'
+              : 'Anggota baru berhasil ditambahkan.';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _isEdit
-                ? 'Data anggota diperbarui.'
-                : 'Anggota baru berhasil ditambahkan.',
-          ),
-        ),
+        SnackBar(content: Text(successMsg)),
       );
       context.pop();
     } catch (e) {
+      if (createdNewAdminAccount && normalizedAdminEmail != null) {
+        await authService.removeAdminAccount(normalizedAdminEmail);
+      }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(e.toString())),
@@ -359,6 +405,59 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
                   children: [
+                    // Role Toggle: Anggota Peminjam (default) vs Pengelola
+                    GlassCard(
+                      frosted: true,
+                      borderRadius: 20,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Peran Anggota',
+                            style: AppTypography.sectionTitle(),
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: AppColors.primarySoft.withValues(
+                                alpha: 0.65,
+                              ),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Row(
+                              children: [
+                                _RoleToggleButton(
+                                  label: MemberRole.borrower.label,
+                                  icon: LucideIcons.user,
+                                  selected: _role == MemberRole.borrower,
+                                  onTap: () => setState(
+                                    () => _role = MemberRole.borrower,
+                                  ),
+                                ),
+                                _RoleToggleButton(
+                                  label: MemberRole.manager.label,
+                                  icon: LucideIcons.shieldCheck,
+                                  selected: _role == MemberRole.manager,
+                                  onTap: () => setState(
+                                    () => _role = MemberRole.manager,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            _role == MemberRole.manager
+                                ? 'Pengelola mendapat akun login untuk mengelola perpustakaan dan tetap dapat meminjam buku.'
+                                : 'Anggota peminjam terdaftar untuk meminjam buku (maks. 3 buku aktif).',
+                            style: AppTypography.caption(),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+
                     // Upload Foto KTM Card
                     GlassCard(
                       frosted: true,
@@ -632,6 +731,113 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
                         ],
                       ),
                     ),
+                    if (_role == MemberRole.manager) ...[
+                      const SizedBox(height: 14),
+                      GlassCard(
+                        frosted: true,
+                        borderRadius: 20,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(
+                                  LucideIcons.shieldCheck,
+                                  size: 18,
+                                  color: AppColors.primary,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  'Akun Login Pengelola',
+                                  style: AppTypography.sectionTitle(),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Digunakan untuk masuk ke Arkhio sebagai pengurus tambahan.',
+                              style: AppTypography.caption(),
+                            ),
+                            const SizedBox(height: 14),
+                            Text(
+                              'Email Pengelola',
+                              style: AppTypography.caption(
+                                color: AppColors.inkPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            TextFormField(
+                              controller: _adminEmailController,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              decoration: const InputDecoration(
+                                hintText: 'Contoh: pengelola@arkhio.id',
+                                prefixIcon: Icon(LucideIcons.mail, size: 17),
+                              ),
+                              validator: (val) {
+                                if (_role != MemberRole.manager) return null;
+                                final text = (val ?? '').trim().toLowerCase();
+                                if (text.isEmpty) {
+                                  return 'Email pengelola wajib diisi.';
+                                }
+                                if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
+                                    .hasMatch(text)) {
+                                  return 'Format email tidak valid.';
+                                }
+                                if (text == AuthService.defaultEmail) {
+                                  return 'Gunakan email selain akun bawaan ${AuthService.defaultEmail}.';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 14),
+                            Text(
+                              'Password Pengelola',
+                              style: AppTypography.caption(
+                                color: AppColors.inkPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            TextFormField(
+                              controller: _adminPasswordController,
+                              obscureText: _obscurePassword,
+                              textInputAction: TextInputAction.done,
+                              decoration: InputDecoration(
+                                hintText: _wasExistingManager
+                                    ? 'Kosongkan jika tidak diganti'
+                                    : 'Minimal 6 karakter',
+                                prefixIcon: const Icon(
+                                  LucideIcons.lock,
+                                  size: 17,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? LucideIcons.eye
+                                        : LucideIcons.eyeOff,
+                                    size: 18,
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _obscurePassword = !_obscurePassword,
+                                  ),
+                                ),
+                              ),
+                              validator: (val) {
+                                if (_role != MemberRole.manager) return null;
+                                final text = val ?? '';
+                                if (_wasExistingManager && text.isEmpty) {
+                                  return null;
+                                }
+                                if (text.length < 6) {
+                                  return 'Password pengelola minimal 6 karakter.';
+                                }
+                                return null;
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 20),
                     FilledButton(
                       onPressed: _isSaving ? null : _submit,
@@ -645,12 +851,68 @@ class _MemberFormScreenState extends ConsumerState<MemberFormScreen> {
                               ),
                             )
                           : Text(
-                              _isEdit ? 'Simpan Perubahan' : 'Simpan Anggota',
+                              _isEdit
+                                  ? 'Simpan Perubahan'
+                                  : _role == MemberRole.manager
+                                      ? 'Simpan Pengelola'
+                                      : 'Simpan Anggota',
                             ),
                     ),
                   ],
                 ),
               ),
+      ),
+    );
+  }
+}
+
+class _RoleToggleButton extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _RoleToggleButton({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.deepNavy : Colors.transparent,
+            borderRadius: BorderRadius.circular(11),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 15,
+                color: selected ? Colors.white : AppColors.inkSecondary,
+              ),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.caption(
+                    color: selected ? Colors.white : AppColors.inkSecondary,
+                  ).copyWith(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

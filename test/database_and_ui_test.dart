@@ -3,6 +3,7 @@ import 'package:arkhio/models/book.dart';
 import 'package:arkhio/models/member.dart';
 import 'package:arkhio/providers/auth_provider.dart';
 import 'package:arkhio/providers/library_providers.dart';
+import 'package:arkhio/screens/member_form_screen.dart';
 import 'package:arkhio/services/auth_service.dart';
 import 'package:arkhio/services/book_service.dart';
 import 'package:arkhio/services/database_helper.dart';
@@ -129,6 +130,78 @@ void main() {
         throwsA(
           predicate<AppException>((e) => e.message.contains('3 buku')),
         ),
+      );
+    });
+
+    test('Tambah anggota Pengelola tersimpan di SQLite dan dapat login di AuthService', () async {
+      SharedPreferences.setMockInitialValues({});
+      final authService = AuthService();
+
+      final err1 = await authService.upsertAdminAccount(
+        email: 'pengelola1@arkhio.id',
+        password: 'password1',
+      );
+      expect(err1, isNull);
+
+      final err2 = await authService.upsertAdminAccount(
+        email: 'pengelola2@arkhio.id',
+        password: 'password2',
+      );
+      expect(err2, isNull);
+
+      // Duplicate email rejected
+      final errDup = await authService.upsertAdminAccount(
+        email: 'pengelola1@arkhio.id',
+        password: 'password3',
+      );
+      expect(errDup, isNotNull);
+
+      // Both managers and default admin can log in
+      expect(
+        await authService.login(
+          email: 'pengelola1@arkhio.id',
+          password: 'password1',
+        ),
+        isNull,
+      );
+      expect(
+        await authService.login(
+          email: 'pengelola2@arkhio.id',
+          password: 'password2',
+        ),
+        isNull,
+      );
+      expect(
+        await authService.login(
+          email: AuthService.defaultEmail,
+          password: AuthService.defaultPassword,
+        ),
+        isNull,
+      );
+
+      // Save manager member in SQLite and verify role & adminEmail
+      final managerId = await memberService.insertMember(
+        Member(
+          name: 'Putu Pengelola',
+          memberNumber: '2401020049',
+          role: MemberRole.manager,
+          adminEmail: 'pengelola1@arkhio.id',
+          createdAt: DateTime(2026, 12, 16),
+        ),
+      );
+      final saved = await memberService.getMemberSummary(managerId);
+      expect(saved?.member.role, MemberRole.manager);
+      expect(saved?.member.isManager, isTrue);
+      expect(saved?.member.adminEmail, 'pengelola1@arkhio.id');
+
+      // Removing admin account revokes login
+      await authService.removeAdminAccount('pengelola1@arkhio.id');
+      expect(
+        await authService.login(
+          email: 'pengelola1@arkhio.id',
+          password: 'password1',
+        ),
+        isNotNull,
       );
     });
   });
@@ -276,6 +349,44 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(pickedResult, 'Atomic Habits');
+    });
+
+    testWidgets('Form Tambah Anggota default Anggota Peminjam dan toggle Pengelola memunculkan akun login', (tester) async {
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(home: MemberFormScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Anggota Peminjam'), findsOneWidget);
+      expect(find.text('Pengelola'), findsOneWidget);
+      expect(find.text('Akun Login Pengelola'), findsNothing);
+
+      await tester.scrollUntilVisible(
+        find.text('Simpan Anggota'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Simpan Anggota'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Pengelola'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Pengelola'));
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.text('Simpan Pengelola'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Akun Login Pengelola'), findsOneWidget);
+      expect(find.text('Email Pengelola'), findsOneWidget);
+      expect(find.text('Password Pengelola'), findsOneWidget);
+      expect(find.text('Simpan Pengelola'), findsOneWidget);
     });
   });
 }

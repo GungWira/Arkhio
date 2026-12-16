@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../logic/reminder_formatter.dart';
+import '../providers/auth_provider.dart';
 import '../providers/library_providers.dart';
 import '../services/share_service.dart';
 import '../theme/app_colors.dart';
@@ -27,7 +28,20 @@ class MemberDetailScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     String name,
+    String? adminEmail,
   ) async {
+    final activeEmail = ref.read(authNotifierProvider).state.email;
+    if (adminEmail != null &&
+        activeEmail != null &&
+        adminEmail.trim().toLowerCase() == activeEmail.trim().toLowerCase()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Akun pengelola yang sedang dipakai login tidak dapat dihapus.'),
+        ),
+      );
+      return;
+    }
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -35,7 +49,9 @@ class MemberDetailScreen extends ConsumerWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text('Hapus anggota?', style: AppTypography.sectionTitle()),
         content: Text(
-          'Data anggota "$name" dan riwayat pinjamannya yang sudah lunas akan dihapus.',
+          adminEmail != null
+              ? 'Data pengelola "$name", akses login ($adminEmail), dan riwayat pinjamannya yang sudah lunas akan dihapus.'
+              : 'Data anggota "$name" dan riwayat pinjamannya yang sudah lunas akan dihapus.',
           style: AppTypography.body(),
         ),
         actions: [
@@ -55,6 +71,9 @@ class MemberDetailScreen extends ConsumerWidget {
     if (confirmed != true || !context.mounted) return;
     try {
       await ref.read(libraryActionsProvider).deleteMember(memberId);
+      if (adminEmail != null && adminEmail.isNotEmpty) {
+        await ref.read(authServiceProvider).removeAdminAccount(adminEmail);
+      }
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Anggota berhasil dihapus.')),
@@ -97,8 +116,12 @@ class MemberDetailScreen extends ConsumerWidget {
                         size: 20,
                         color: AppColors.danger,
                       ),
-                      onPressed: () =>
-                          _confirmDelete(context, ref, summary.member.name),
+                      onPressed: () => _confirmDelete(
+                        context,
+                        ref,
+                        summary.member.name,
+                        summary.member.adminEmail,
+                      ),
                     ),
                   ],
                 );
@@ -167,6 +190,17 @@ class MemberDetailScreen extends ConsumerWidget {
                                     ),
                                   ),
                                 ],
+                                if (summary.member.isManager &&
+                                    summary.member.adminEmail != null &&
+                                    summary.member.adminEmail!.isNotEmpty) ...[
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    summary.member.adminEmail!,
+                                    style: AppTypography.caption(
+                                      color: AppColors.deepNavy,
+                                    ).copyWith(fontWeight: FontWeight.w600),
+                                  ),
+                                ],
                               ],
                             ),
                           ),
@@ -177,6 +211,13 @@ class MemberDetailScreen extends ConsumerWidget {
                         spacing: 6,
                         runSpacing: 6,
                         children: [
+                          StatusBadge(
+                            label: summary.member.role.label,
+                            tone: summary.member.isManager
+                                ? BadgeTone.success
+                                : BadgeTone.info,
+                            showDot: false,
+                          ),
                           StatusBadge(
                             label: '${summary.activeLoansCount}/3 buku aktif',
                             tone: summary.activeLoansCount >= 3
